@@ -1,0 +1,121 @@
+\sect{Verification, attribution and scope}\label{sec:scope}
+
+The original question asks for the count at a given integer.
+Equation~\eqref{eq:formula} gives one exact arithmetic answer.
+The bounds for its distribution quantify how often the count can
+be large. They leave open the optimal order of the maximum and
+whether the count has a limiting distribution. No assertion is made
+about how a problem catalogue should classify these results.
+
+The Lean files use the divisor convention and definitions
+of \cite{FC}. In namespace \texttt{Erdos468.Inverse},
+\texttt{pointwise} identifies \texttt{newCount} as a function on
+all natural numbers with the quotient formula evaluated on the
+prime-extension tree. Theorems \texttt{membership},
+\texttt{least\_witness} and \texttt{first\_spec} cover the capped
+test, minimality and a total version using the factorial cap.
+For missing targets \texttt{first\_missing} gives the value zero
+in Lean, corresponding to \(f(N)=\infty\) here.
+The theorem \texttt{Erdos468.all\_three} packages the count identity
+and the two negative answers in the notation of \cite{FC}.
+For the latter answers the formal proof uses the finite estimate
+\[
+ 2\,\#\{0\le N<X:\exists n\le N/16,\ N\in D_n\}\le X.
+\]
+Indeed, summing the normalized prefix weights through \(Y\) gives
+\[
+ \sum_{n\le Y}\sum_{t\mid n,\ t>1}\frac{\sum_{d\mid n,\,1<d\le t}d}{n}
+ \le Y\sum_{1\le e\le v\le Y}\frac{1}{v\lcm(e,v)}
+ \le 8Y.
+\]
+The first step uses \(e=n/t,\ v=n/d\). Write \(e=ga,\ v=gb\)
+with \(g=\gcd(e,v)\), then relax coprimality and use
+\(\sum_{b\ge a}b^{-2}\le2/a\). Each qualifying cut costs at least
+16 with \(Y=\lfloor X/16\rfloor\).
+This elementary argument suffices independently of the tail analysis.
+
+The quantitative collision lemma, density estimates in
+Theorems~\ref{thm:depth} and~\ref{thm:small}, and running-time
+bounds have written proofs. They are outside this formalization.
+
+The independent finite comparison in \texttt{check\_inverse.py}
+uses a direct multiples sieve. It tests all cuts reaching the
+largest prime through \(10\,000\), the individual sets of new
+values through \(4\,096\), and \(307\,209\) capped queries at
+27 different caps through \(50\,000\). These checks are for
+the Python implementation. None is an input to an infinite claim.
+
+\paragraph{Research disclosure.}
+Juan Camilo Osorio-Oviedo set the research objective and specified
+the conditions for release. OpenAI Codex developed the arguments, prepared the
+manuscript, implemented the checks and worked on the Lean proofs.
+Additional OpenAI model sessions explored alternative arguments,
+assisted with formalization and critically reviewed the mathematics.
+The accompanying review record describes the checks and their limits.
+No independent human mathematical review is claimed.
+
+\begin{thebibliography}{99}\small
+\bibitem{EG}
+P.~Erd\H{o}s and R.~L.~Graham.
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=89}{\emph{Old and New Problems and Results in Combinatorial Number Theory}}.
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~93.
+
+\bibitem{FC}
+The Formal Conjectures Authors.
+\href{https://github.com/google-deepmind/formal-conjectures/blob/86e107fdc6d64f2131e0402160d17ef137b2fe4d/FormalConjectures/ErdosProblems/468.lean}{Erd\H{o}s problem 468, Lean formulation}.
+Revision \texttt{86e107f}, 2026. Apache License 2.0.
+
+\bibitem{CF}
+H.~Chae, J.~Fraiture, E.~Hou, V.~Kova\v{c}, C.~Kudeba,
+A.~Shakov and D.~Vidal.
+\href{https://github.com/antoshashakov/Principia-Math-Solutions/blob/57570ce9904c03e6c2b434380bc457b58b917cad/erdos1054/ep1054/paper/EP1054.pdf}{On the first occurrence of an integer as a prefix sum of divisors}.
+Manuscript, 2 October 2026, especially Sections 4 and 8.
+
+\bibitem{Xu}
+L.~Xu.
+\href{https://github.com/linrock/math-proofs/tree/0917cd01090b52088aa82b09c8c84689047b8171/erdos-1054}{Erd\H{o}s problem 1054, Lean proofs}.
+Revision \texttt{0917cd0}, October 2026.
+
+\bibitem{P}
+Plasma.
+\href{https://github.com/plasma-ai/erdos/blob/6ca84eeb1eb98dcb7012e2a628982cfc0b3b809d/wiki/theory/number_theory/L35_divisor_prefix_compression/_index.md}{Divisor prefix compression}.
+Research note, revision \texttt{6ca84ee}, 2026.
+
+\bibitem{JSP}
+\texttt{jackanderson123456}.
+\href{https://github.com/jackanderson123456/jsp000380-lean/blob/776c822cd7692465ef13142e2c92f3dcfb2a7ebb/PROOF.md}{First appearances of divisor-prefix sums}.
+JSP-000380, manuscript and Lean files, revision \texttt{776c822}, 22 November 2026.
+
+\bibitem{V}
+vinnor.
+\href{https://github.com/vinnor/proof-ledger/blob/2ce9a777560770abb74c73554f08da35e1287649/erdos/erdos-468/paper.tex}{On partial sums of divisors}.
+Manuscript, revision \texttt{2ce9a77}, December 2026.
+
+\bibitem{Z}
+W.~Zhang.
+\href{https://hexagonmath.org/pdf/2612.01571v2}{New divisor prefix sums in every dyadic interval}.
+Hexagon 2612.01571v2, 2026.
+
+\bibitem{L}
+J.~Lopez.
+\href{https://github.com/Javilop/erdos-468-divisor-prefixes/blob/35347bc0ccf8836bb6eefadd0f86f46d423e640b/paper.pdf}{New divisor prefixes by adaptive denominator ranges}.
+Manuscript, revision \texttt{35347bc}, 23 December 2026.
+
+\bibitem{LP}
+F.~Luca and C.~Pomerance.
+\href{https://doi.org/10.4064/aa168-2-6}{The range of the sum-of-proper-divisors function}.
+Acta Arith. 168 (2015), 187--199.
+\href{https://math.dartmouth.edu/~carlp/LucaPomeranceAA.pdf}{Author copy}.
+
+\bibitem{MV}
+H.~L.~Montgomery and R.~C.~Vaughan.
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve}.
+Mathematika 20 (1973), 119--134.
+
+\bibitem{W}
+A.~Weingartner.
+\href{https://doi.org/10.1016/j.jnt.2012.06.001}{The distribution functions of
+\(\sigma(n)/n\) and \(n/\varphi(n)\), II}.
+J. Number Theory 132 (2012), 2907--2921.
+\href{https://arxiv.org/abs/1011.4262}{arXiv:1011.4262}.
+\end{thebibliography}

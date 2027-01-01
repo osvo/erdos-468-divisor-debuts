@@ -1,0 +1,113 @@
+\sect{Large counts and small first witnesses}\label{sec:tails}
+
+\subsection*{An upper bound uniform in the size of the sample}
+Put \(J_K=\log K\log\log K\) and \(D=\exp(12J_K)\).
+For all \(X\), the proportion of \(n\le X\) with
+\(U_{1/2}(n)>D^{1/4}\) is \(O(1/D)\) by \eqref{eq:mom}.
+At any other source, a prefix with first retained denominator at
+least \(D\) has
+\[
+ N+1\le X D^{-1/2} U_{1/2}(n)\le X D^{-1/4}.
+\]
+At most \(X D^{-1/4}\) distinct sources can introduce even one
+such target, since each has a unique first source.
+For every remaining \(n\) with \(a(n)\ge K\), at least \(K\)
+divisors of \(n\) lie below \(D\).
+Thus \(\tau(n_D)\ge K\), where \(n_D\) denotes the part of \(n\)
+supported on primes at most \(D\).
+
+For \(s=(\log\log K-2\log\log\log K)/\log2\) and sufficiently
+large \(K\), we have
+\[
+ \frac1X\sum_{n\le X}\tau(n_D)^s
+ \le\prod_{q\le D,\ q\ \mathrm{prime}}
+       \sum_{a\ge0}(a+1)^s q^{-a}.
+\]
+This follows by bounding the frequency of a given \(n_D\) by
+its reciprocal. For primes \(q\le2^{s+1}\) each log factor is
+\(O(s\log(2s))\), by maximizing \((a+1)^s2^{-a/2}\) and summing
+\(2^{-a/2}\). For larger primes each is \(O(2^s/q)\), since
+\(a+1\le2^a\). Thus the log of the product is
+\(O(2^s(s\log(2s)+\log\log D))=o(J_K)\).
+Markov's inequality gives the asserted upper bound.
+It decays faster than any fixed power of \(1/K\).
+Summing over levels yields the upper bound for every fixed
+positive moment. The positive lower density at a fixed depth gives
+the reverse bound. This completes Theorem~\ref{thm:depth}.
+
+\subsection*{How often is the first witness small?}
+We prove Theorem~\ref{thm:small}. We use the continuity of \(A(u)\)
+and the following consequences of \cite{W}, where
+\(B_0(u)=d\{n:n/\varphi(n)\ge u\}\):
+\begin{equation}\label{eq:Wtail}
+ \log\frac1{A(u)}\sim\log\frac1{B_0(u)}\sim\exp(e^{-\gamma}u).
+\end{equation}
+In particular \(A(u+1)=o(A(u))\). If a fixed integer \(d>1\)
+does not divide \(n\), some prime power \(q^a\mid d\) does
+not divide \(n\). Direct comparison of Euler factors gives
+\[
+ \alpha(n)\le (1-q^{-a})\frac{n}{\varphi(n)}
+ \le (1-1/d)\frac{n}{\varphi(n)} .
+\]
+Thus the upper density of \(n\) with \(\alpha(n)\ge T\) missing
+any integer up to a fixed \(e\) is
+\(o(A(T+h)^s)\) for any fixed \(h\ge0,s>0\), as \(T\to\infty\).
+
+Fix \(e\ge2\) and put \(H=H_{e-1}\), \(U=T+H\).
+For \(M=F_e(n)\le X\) and \(n\le M/T\) we have \(n\le X/T\)
+and \(\alpha(n)\ge T\). Apart from the preceding exception,
+\(n\) is divisible by \(1,\ldots,e\), so
+\(M=\sigma(n)-Hn\) and \(\alpha(n)\ge U\).
+This yields the stated upper bound.
+
+For the lower bound, take a finite union of valuation classes
+\(\A\) on which \(1,\ldots,e\) divide \(n\) and \(\alpha(n)>U\),
+with density \(\delta\ge A(U)/2\). We justify the approximation
+for each sufficiently large fixed \(T\).
+For an integer \(L\ge e\), let \(B_L=\lcm(1,\ldots,L)\).
+The quantity \(\alpha(\gcd(n,B_L))\) is periodic and at most
+\(\alpha(n)\). The difference has mean up to any \(X\) at most
+\(\sum_{d>L}d^{-2}\), by expanding as reciprocal divisor sums.
+First use continuity to choose a small positive margin above \(U\)
+with density at least \(3A(U)/4\), then take \(L\) large and use
+Markov's inequality. Excluding the missing small divisors costs
+\(o(A(U))\) as \(T\to\infty\). These conditions on the truncated
+valuations give the required class.
+
+Take \(Y=X/(T+1)\) and apply Lemma~\ref{lem:image} on
+\((Y/2,Y]\) with \(R=U\), which is at least \(2H\) for large \(T\).
+It gives at least \(c_0 A(U)Y/2\) distinct images.
+Discarding \(n\) with \(\alpha(n)\ge U+1\) costs at most
+\((A(U+1)+o_X(1))Y\). Each remaining image satisfies
+\(Tn<M<(T+1)n\le X\), proving the lower bound with an absolute
+constant. This also gives positive lower density for the unrestricted
+range of every \(F_e\), \(e\ge2\). For \(e=1\) the values are
+\(\sigma(n)\). Those up to \(X\) have \(n\le X\) and, except for
+\(o(X)\) of them, are divisible by any prescribed fixed modulus
+by \cite[Lemma 2.1]{LP}. Their density is zero.
+
+To treat all \(e\ge3\) at once, observe that if \(n\) is even
+then the omitted denominators include \(1,2\), so
+\(\alpha(n)\ge T+3/2\). The odd \(n\) satisfy the missing-divisor
+bound with \(d=2\). Since \(T>1\), at most \(U_{1/2}(n)^2\)
+cuts per source can qualify. By H\"older and \eqref{eq:mom},
+for any fixed \(0<\theta<1\) their total number, divided by \(X\),
+has limsup at most
+\[
+ \ll_\theta \frac{(A(T+3/2)+B_0(2T))^\theta}{T}.
+\]
+Choose \(\theta\exp(e^{-\gamma}/2)>1\).
+By \eqref{eq:Wtail} this is \(o(A(T+1)/T)\).
+As the \(e=1\) range has density zero, this leaves only
+\(e=2\) at the claimed scale.
+
+For the nonunit convention add one to each target in the upper
+bound. In the lower bound for \(e=2\), the strict inequality
+\(M>Tn\) must be strengthened to \(M-1\ge Tn\). The finite
+valuation class above imposes \(\alpha(\gcd(n,B_L))>U\),
+so there is a strictly positive minimum margin, for fixed \(T,L\).
+This suffices once \(Y\) is large.
+Theorem~\ref{thm:small} follows.
+In particular for some fixed \(T\) the upper density of
+\(\{N:f(N)\le N/T\}\) is below one. This reproves both negative
+answers to the little-oh questions in the original convention.

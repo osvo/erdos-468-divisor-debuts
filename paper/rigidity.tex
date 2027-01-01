@@ -1,0 +1,292 @@
+\sect{Forcing the same cut at an earlier source}\label{sec:rigid}
+
+For a divisor \(t\mid n\), including the unit in the sum gives the
+identity
+\begin{equation}\label{eq:complement}
+ \sum_{\substack{d\mid n\\d\le t}}d
+  =n\sum_{\substack{v\mid n\\v\ge n/t}}\frac1v .
+\end{equation}
+We call \(n/t\) the first retained denominator.
+If \(n\) is divisible by every integer up to \(j+1\), the cut
+with first retained denominator \(j+1\) gives
+\(\sigma(n)-H_j n\). To count first occurrences we will force
+the same cut at every earlier witness to a large collection of these
+values. We begin by selecting \(j\)'s with suitable arithmetic properties.
+
+\subsection*{Choosing the cuts}
+Let \(P\) be a large integer parameter. In this section \(P\)
+without an argument denotes this parameter. Set
+\[
+ \eta=7/10,\qquad \lambda=29/100.
+\]
+Let \(\mathcal Q\) be the primes \(P^\eta<q\le2P\), except those
+dividing the numerator of some \(H_s\) with \(1\le s\le2P^{1-\eta}\).
+All numerators and denominators of rationals are taken in lowest terms.
+Since the denominator of \(H_s\) divides \(\lcm(1,\ldots,s)\), the
+logarithm of its numerator is \(O(s)\) by the prime number theorem.
+The removed primes have total reciprocal sum \(O(P^{2-3\eta})\),
+by summing the log bound and using \(q>P^\eta\).
+For \(q\in\mathcal Q\) and \(q\le j\le2P\),
+\begin{equation}\label{eq:primeval}
+ v_q(H_j)=-1 ,
+\end{equation}
+since \(q^2>2P\) and \(qH_j\equiv H_{\lfloor j/q\rfloor}\not\equiv0
+\pmod q\).
+
+Put \(L(t)=\prod_{q\in\mathcal Q,\ q\le t}(1+1/q)\).
+There is a set \(\J\subseteq\mathcal Q\cap[3P/2,2P]\) of
+\(\gg P/\log P\) integers \(j\) such that
+\begin{align}
+ 1-\frac{L(b)}{L(j)}
+ &\ge \frac{\lambda}{\log P}(H_j-H_b)
+       &&(1\le b<j), \label{eq:record}\\
+ \#\{q\in\mathcal Q:q>j,\ v_q(H_j)>0\}
+ &\le P^{3/4}. \label{eq:zeros}
+\end{align}
+To prove this, use the strict upper records, over positive integers,
+of
+\[
+  G(t)=L(t)-\frac{\lambda L(2P)}{\log P}H_t .
+\]
+Every record after the first lies in \(\mathcal Q\), and comparison
+with earlier scores gives \eqref{eq:record}.
+Uniformly for \(P^\eta\le t\le2P\),
+\[
+ L(t)=\frac{\log t}{\eta\log P}+o(1/\log P).
+\]
+Indeed, partial summation of the prime number theorem with its classical
+remainder gives
+\(\sum_{q\le t,\ q\ \mathrm{prime}}1/q
+=\log\log t+B_1+O((\log t)^{-2})\).
+The squares and the removed primes contribute \(o(1/\log P)\).
+Hence in this range
+\[
+ G(t)=\left(\frac1\eta-\lambda L(2P)\right)\frac{\log t}{\log P}
+       -\frac{\lambda L(2P)\gamma}{\log P}+o(1/\log P).
+\]
+The coefficient tends to \((1-\lambda)/\eta>1\), while \(G(t)\le1\)
+below \(P^\eta\). Consequently \(G(2P)\) exceeds every score up to
+\(3P/2\) by \(\gg1/\log P\).
+Every upward step in the final interval is \(O(1/P)\).
+This proves the desired count of records.
+
+For a prime \(3P/2<q\le2P\), there are \(O(P^{2/3})\) integers
+\(1\le h<q\) such that \(H_h\equiv0\pmod q\).
+Indeed two consecutive such indices \(h,h+d\), with \(d\le P^{1/3}\),
+give \(\sum_{i=1}^d(h+i)^{-1}\equiv0\pmod q\).
+After clearing denominators the polynomial in \(h\) has degree
+\(d-1\) and leading coefficient \(d\), so there are at most \(d-1\)
+possible starts. Longer gaps contribute \(O(P^{2/3})\) as well.
+Thus the total number of pairs violating the unit condition
+\(v_q(H_j)=0\) for \(j<q\) in this interval is \(O(P^{5/3})\).
+At most \(O(P^{11/12})\) records fail \eqref{eq:zeros}.
+This proves the assertion about \(\J\).
+
+\subsection*{A class of highly abundant integers}
+Choose a sufficiently large absolute constant \(C_2\), and put
+\[
+ Z=C_2P^2,\qquad M=\prod_{q\le Z,\ q\ \mathrm{prime}}(1-1/q)^{-1}
+ \sim 2e^\gamma\log P .
+\]
+In products and sums indexed by \(q\) in the rest of this section
+\(q\) always denotes a prime. For every \(q\le Z\) set
+\[
+ e_q=\begin{cases}
+ 1 & q\in\mathcal Q\ \text{or}\ q>P^{6/5},\\
+ \lceil10\log P\rceil&\text{otherwise}.
+ \end{cases}
+ \qquad B=\prod_{q\le Z}q^{e_q}.
+\]
+Take \(\A=\{n:v_q(n)=e_q\text{ for all }q\le Z\}\).
+Then \(\log B\sim Z\) by the prime number theorem, so
+\(\delta=d(\A)=1/(BM)\ge\exp(-2Z)\).
+With \(R=\alpha(B)\) we have
+\[
+ R=M\prod_{q\le Z}(1-q^{-e_q-1})=M-o(1).
+\]
+The loss in the product is
+\(O(\sum_{u>P^\eta}u^{-2}+2^{-10\log P})\).
+In particular \(R\ge 2H_j\) for every \(j\in\J\).
+For every fixed \(C_1\), once \(P\) is sufficiently large,
+all integers through \(C_1P\) divide every \(n\in\A\).
+This holds since primes in \(\mathcal Q\) have squares above
+\(C_1P\) and \(2^{\lceil10\log P\rceil}>C_1P\).
+
+For \(n\in\A\cap(X/2,X]\) and \(j\in\J\), the shifted quantity
+\[
+ Y_j(n)=\sigma(n)-H_j n
+\]
+gives the target \(N_j(n)=Y_j(n)-1\in D_n\), by
+\eqref{eq:complement} with \(t=n/(j+1)>1\).
+All assertions involving \(X\) below take \(X\) sufficiently large
+after \(P\) and the class have been fixed.
+Lemma~\ref{lem:image} gives at least \(c_0\delta X\) distinct values
+for each \(j\). For any \(m\le n\) representing the same target,
+\begin{equation}\label{eq:same}
+ \sigma(m)-wm=\sigma(n)-H_jn,\qquad
+ w=\sum_{\substack{v\mid m\\v\le b}}\frac1v .
+\end{equation}
+Here \(b\) is the largest omitted reciprocal denominator at \(m\),
+with \(b=0\) and \(w=0\) if none is omitted. Positivity gives
+\begin{equation}\label{eq:gain}
+ \alpha(m)-w\ge\alpha(n)-H_j\ge R-H_j .
+\end{equation}
+
+\subsection*{Controlling exceptional witnesses}
+We give the details because an exceptional source \(m\) can account
+for many targets. For \(s>0\) put \(U_s(m)=\sum_{v\mid m}v^{-s}\).
+For every fixed \(r>0\),
+\begin{equation}\label{eq:mom}
+ \sum_{m\le X}U_s(m)^r\ll_{s,r} X .
+\end{equation}
+Indeed the multiplicative function \(U_s^r\) is the divisor sum of
+a nonnegative multiplicative function whose value at \(q^a\) for
+\(a\ge1\) is \(O_{s,r}(q^{-as})\), by taking differences at consecutive
+powers. The sum of these coefficients divided by their arguments
+converges by the Euler product.
+If a shifted prefix sum at \(m\) is at least \(m\), then its first
+retained denominator \(v_0\) satisfies
+\(1\le v_0^{-1/2} U_{1/2}(m)\), by \eqref{eq:complement}.
+Thus \(m\) contributes at most \(U_{1/2}(m)^2\) such values.
+All our shifted targets exceed \(X\) for large \(P\).
+
+Let \(V_z(m)=\sum_{q\mid m,\,q>z}1/q\).
+The exceptional set \(\E=\{m:V_Z(m)>30/\log Z\}\) has at most
+\(Xe^{-10Z}\) members up to \(X\), for all sufficiently large \(Z\).
+In fact with \(u=Z\log Z/2\), expansion over squarefree divisors gives
+\[
+ \frac1X\sum_{m\le X}\exp(u V_Z(m))
+ \le\prod_{q>Z}\left(1+\frac{e^{u/q}-1}{q}\right)
+ \le \exp\left(u\sqrt Z\sum_{q>Z}q^{-2}\right)=\exp(o(Z)).
+\]
+The threshold in the exponential is \(15Z\).
+Removing exceptional \(n\), and all targets with any earlier
+exceptional \(m\), costs \(O(Xe^{-5Z})\) values per \(j\)
+by Cauchy--Schwarz and \eqref{eq:mom} with \(r=4,s=1/2\).
+This is \(o(\delta X)\) as \(P\to\infty\).
+
+For the remaining \(m\), the product over all primes up to \(Z\)
+and primes above \(Z\) dividing \(m\), with unrestricted exponents,
+is at most \(M\exp(60/\log Z)\le M+C_0\), for an absolute \(C_0\).
+Its reciprocal sum includes every integer at most \(Z\), as well
+as every divisor of \(m\). None of the integers through
+\(\min(b,Z)\) is retained in \(\alpha(m)-w\). Therefore
+\[
+ R-H_j\le\alpha(m)-w\le M+C_0-H_{\lfloor\min(b,Z)\rfloor}.
+\]
+It follows that \(b\le C_1 P\) with an absolute \(C_1\), for example
+\(C_1=4\exp(C_0+3)\), since \(M-R=o(1)\).
+The same Euler product bound gives \(\alpha(n)\le M+C_0\).
+
+We now keep \(P\) fixed. We may discard a further set of targets
+of arbitrarily small upper density relative to \(X\), for each cut.
+Here are the precise conditions we enforce. First choose \(W>Z\)
+so large that we can impose \(V_W(m)\le P^{-3}\) on all
+competing witnesses. Indeed
+\(\sum_{m\le X}V_W(m)\le X\sum_{q>W}q^{-2}\), and after the
+previous step each \(m\) costs at most \(\lfloor C_1P\rfloor+1\)
+values. We can then require
+\begin{equation}\label{eq:val}
+ b>0,\qquad
+ v_q(m)=v_q(n)+v_q(H_j)-v_q(w)\qquad(q\le W).
+\end{equation}
+To see this, remove \(n\) with any \(v_q(n)\), \(q\le W\),
+above a sufficiently large fixed bound. The cost is arbitrarily
+small by a finite union bound. Take a fixed integer \(D_0\)
+larger than all remaining \(v_q(H_jn)\) for these primes and cuts.
+Outside a zero-density set of inputs \(z\), \(\sigma(z)\) is
+divisible by \(\prod_{q\le W}q^{D_0}\) by \cite[Lemma 2.1]{LP}.
+Apply this to \(m,n\), again charging only boundedly many values
+per \(m\). Equation~\eqref{eq:same} gives \(wm\equiv H_jn\)
+modulo that product. Both are integers, and \(H_jn\) has valuation
+less than \(D_0\) at every prime in the product. This first excludes
+\(w=0\), then proves \eqref{eq:val}.
+
+Choose \(P\) large enough that the first exceptional loss is below
+\(c_0\delta X/4\). Choose the subsequent tolerances with combined
+loss at most \(c_0\delta X/4\) for large \(X\). These choices leave
+at least \(c_0\delta X/2\) distinct targets at every selected cut,
+each with an originating \(n\) and all earlier witnesses satisfying
+the stated conditions.
+
+\subsection*{Excluding every different cut}
+Let \(U=\lcm(m,n)\). We claim, for \(C_2\) sufficiently large and
+then \(P\) sufficiently large, that
+\begin{equation}\label{eq:eps}
+ \alpha(U)-\alpha(n)\le
+ \frac{10^{-3}}P+\frac{(b-j)_+}{4 C_1 P},
+ \qquad x_+=\max(x,0).
+\end{equation}
+We bound the log of the ratio of the two abundancies.
+For \(q\le Z\) outside \(\mathcal Q\) the total possible increase
+in that log is \(O(P^{-6/5}+2^{-10\log P})\) by the prescribed
+exponents. For \(q\in\mathcal Q\) we have \(q^2>C_1P\), so
+\(v_q(w)\ge-1\). Those with \(q\le j\) cannot increase their exponents
+by \eqref{eq:primeval} and \eqref{eq:val}. For \(j<q\le b\)
+the possible increases in the log sum to \(O((b-j)_+/P^2)\).
+For \(q>\max(j,b)\) in \(\mathcal Q\), an increase requires
+\(v_q(H_j)>0\), since \(v_q(w)\ge0\). These cost \(O(P^{-5/4})\)
+by \eqref{eq:zeros}. Here each prime already present to exponent
+one costs at most \(-\log(1-q^{-2})\).
+For \(Z<q\le W\), an increase also requires that \(q\) divide the
+numerator of \(H_j\). Their reciprocal sum is at most
+\[
+ \frac{\log\operatorname{num}(H_j)}{Z\log Z}\le
+ \frac{3P}{Z\log Z}
+\]
+for large \(P\), and primes above \(W\) cost \(O(P^{-3})\).
+Since \(\alpha(n)\le M+C_0\), the total additive increase is
+\[
+ O(P^{-6/5}\log P)+O((b-j)_+P^{-2}\log P)+O(1/(C_2 P)),
+\]
+with absolute constants for \(P\) sufficiently large depending on
+\(C_2\). Choosing the constants in the stated order proves
+\eqref{eq:eps}.
+
+All integers through \(C_1 P\) divide \(U\). If \(b>j\) then
+\(\alpha(m)-w\le\alpha(U)-H_b\). But
+\[
+ H_b-H_j\ge\max\left\{\frac1{2P+1},\frac{b-j}{C_1P}\right\}
+   >\alpha(U)-\alpha(n)
+\]
+by \eqref{eq:eps}, contradicting \eqref{eq:gain}.
+
+If \(1\le b<j\), every \(q\in\mathcal Q\cap(b,j]\) is absent
+from \(m\) by \eqref{eq:primeval} and \eqref{eq:val}, since
+\(v_q(n)=1\) and \(v_q(w)\ge0\). All multiples of these primes
+exceed \(b\). Removing them from the reciprocal sum of \(U\)
+deletes the corresponding Euler factors, giving
+\[
+ \alpha(m)-w\le\alpha(U)\frac{L(b)}{L(j)}-H_b .
+\]
+The lost amount is at least
+\(R\lambda(H_j-H_b)/\log P\) by \eqref{eq:record}.
+Since \(R\lambda/\log P\to2e^\gamma\lambda>1.02\)
+and \(H_j-H_b\ge1/(2P)\), this exceeds
+\(H_j-H_b+\alpha(U)-\alpha(n)\), again impossible.
+
+Finally suppose \(b=j\), but some integer at most \(j\) is absent
+from the divisors of \(m\). Then a prime power \(d=q^a\le j\)
+is absent. The multiples of \(d\) among the divisors of \(U\)
+have reciprocal sum \(\alpha(U/d)/d\ge(1-1/q)\alpha(U)/d\),
+by the Euler factors. Those at most \(j\) contribute at most
+\(H_j/d\). Thus the loss beyond \(j\) is at least
+\((R/2-H_j)/d\gg(\log P)/P\), exceeding \eqref{eq:eps}.
+This contradicts \eqref{eq:gain}. Hence \(b=j,\ w=H_j\), and
+\eqref{eq:val} forces \(m\in\A\).
+
+\subsection*{Counting first occurrences}
+For each retained target take its least source \(m\le n\).
+It belongs to \(\A\) and has the same cut \(j\), as just proved.
+A given target cannot survive at two different selected cuts,
+since it would have two different cuts at its least source, where
+the prefix sums are strictly increasing.
+Writing \(J=|\J|\), we have obtained at least
+\(c_0 J\delta X/2\) distinct first occurrences at a set of at most
+\(2\delta X\) sources, with at most \(J\) selected occurrences
+per source. At least \(c_0\delta X/4\) sources therefore have
+\(a(m)\ge c_0J/8\).
+For all large \(K\) take \(P=\lceil C_3 K\log K\rceil\) with
+\(C_3\) a sufficiently large absolute constant. Then \(c_0J/8\ge K\)
+and \(\delta\ge\exp(-2C_2P^2)\), proving the first assertion of
+Theorem~\ref{thm:depth}.

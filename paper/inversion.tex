@@ -1,0 +1,198 @@
+\sect{Recovering the largest prime factor}\label{sec:inverse}
+
+Let \(V_b\) be the positive divisors of \(b\), and let \(P(b)\) be
+its largest prime factor, with \(P(1)=1\).
+For an integer cap \(X\ge0\) use the cofactor set
+\[
+ \B_X=\{b\ge1:b\max(2,P(b))\le X\}.
+\]
+At each \(b\in\B_X\), take \(r\in\{0,P(b)\}\) and \(i,j\in V_b\).
+Define
+\[
+ A_{b,r}(i)=\sum_{\substack{u\in V_b\\1<u\le i\\r\nmid u}}u,\qquad
+ B_b(j)=\sum_{\substack{v\in V_b\\v\le j}}v .
+\]
+The value \(r=0\) removes no positive integer. Each tuple gives
+one candidate
+\begin{equation}\label{eq:p}
+ p=\frac{N-A_{b,r}(i)}{B_b(j)} .
+\end{equation}
+Keep \(bp\) exactly when the following tests hold.
+\begin{enumerate}[label=(\roman*)]
+\item \(p\) is a positive integer prime and \(bp\le X\).
+\item Either \(r=0\) and \(p>P(b)\), or \(r=p=P(b)\).
+\item \(pj<u\) for every \(u\in V_b\) with \(u>i\), and
+      \(i<pv\) for every \(v\in V_b\) with \(v>j\).
+\end{enumerate}
+Write \(\R_X(N)\) for the set of retained products.
+Only the next divisors after \(i,j\) need to be tested in (iii).
+
+\begin{thm}\label{thm:inverse}
+For every \(N\ge1\), with the empty minimum taken as infinity,
+\[
+ \min\R_X(N)=
+ \begin{cases}
+  f(N)& f(N)\le X,\\
+  \infty&f(N)>X.
+ \end{cases}
+\]
+Consequently \(f(N)=\min\R_{N!}(N)\), and for every \(n\ge1\)
+\begin{equation}\label{eq:formula}
+ \boxed{\displaystyle
+ a(n)=\sum_{N\in D_n}\1_{\R_{n-1}(N)=\varnothing}.}
+\end{equation}
+\end{thm}
+
+\begin{proof}
+For any prime \(p\) the divisors of \(bp\) split disjointly into
+the divisors of \(b\) coprime to \(p\) and the numbers \(pv\)
+with \(v\in V_b\). This holds even when \(p\mid b\).
+Consider first a retained product. In the two full lists \(V_b,pV_b\),
+the last entries at or below \(t=\max(i,pj)\) are \(i,pj\),
+by (iii). Removing multiples of \(p\) from the first list avoids
+double counting. Rule (ii) implements this removal. After deleting
+the unit, the sum through \(t\) is \(A_{b,r}(i)+pB_b(j)=N\).
+This is a nonempty prefix since \(t\ge p\).
+
+Conversely, suppose \(m=f(N)\le X\), and the prefix at \(m\) ends
+at \(t\). Set \(p=P(m)\) and \(b=m/p\). We have \(p\le t\),
+since otherwise every divisor through \(t\) would divide \(b\)
+and the same prefix would occur earlier. Thus both full lists have
+an entry at or below \(t\). Take \(i\) and \(pj\) to be the respective
+last such entries. The split gives \eqref{eq:p} with \(r=p\) if
+\(p\mid b\) and \(r=0\) otherwise. We have \(b\in\B_X\), and all
+three tests hold. This proves the capped assertion.
+
+Finally, \(t\le N\). Replacing any witness \(m\) by
+\(\gcd(m,N!)\) preserves the divisors through \(t\), since each
+divides \(N!\). This gives the finite cap. The exact count follows
+by excluding targets with a witness below \(n\).
+\end{proof}
+
+\paragraph{Example.}
+For \(N=28\) a first witness is \(102=6\cdot17\).
+Using \(b=6,r=0,i=6,j=1\) gives \(A=11,B=1\)
+and \(p=17\). To verify minimality it suffices to run the tests at
+\(X=101\). For an example requiring the repeated-prime case take
+\(N=6\), with \(b=p=r=2\) and \(i=j=2\). The two sums are \(0,3\),
+and the product \(4\) represents \(2+4\).
+
+\subsection*{Size of the calculation}
+The factorial cap is useful for totality. On a represented input
+one can double the cap until a candidate appears. Here and below
+we use a random access model with bit costs polynomial in \(\log X\)
+for arithmetic and addressing on \(O(\log X)\)-bit integers.
+For one capped query we may first reject \(N>X^2\), since
+\(\sigma(m)\le m^2\).
+
+\begin{thm}\label{thm:cost}
+A single capped query can be evaluated in time at most
+\[
+ X\exp\left[-(\sqrt{2}-o(1))\sqrt{\log X\log\log X}\right].
+\]
+The same estimate with \(X=n\) holds for the entire count \(a(n)\)
+outside a set of density zero. For every sufficiently large \(n\)
+the entire count can be evaluated in time at most
+\[
+ n\exp\left[-\left(\frac1{\log 2}-o(1)\right)
+       \log\log n\,\log\log\log n\right].
+\]
+\end{thm}
+\begin{proof}
+Start at \(1\) if \(X\ge2\), and extend \(a\) by primes
+\(P(a)\le p\le\sqrt{X/a}\). Unique factorization gives each
+\(b\in\B_X\) once, in nondecreasing prime order. Indeed the
+parent of \(b>1\) is \(b/P(b)\), and every initial product
+satisfies the defining bound. Pre-sieve to \(\sqrt X\). Finding
+the interval of extensions by binary search and visiting its primes
+costs only a logarithmic overhead per vertex and edge. Build each new
+divisor list by the disjoint split in the proof of
+Theorem~\ref{thm:inverse}, in linear time in the list length up to
+bit costs.
+
+We give the estimates for the work at these vertices. For
+\(1\le\theta\le \log y/4\), set \(s=1-\theta/\log y\).
+Rankin's inequality gives
+\begin{align}
+ \sum_{\substack{b\le x\\P(b)\le y}}\tau(b)^2
+ &\le x^s \prod_{p\le y}\sum_{j\ge0}(j+1)^2p^{-js}
+ \le x^s \exp\{O(\log\log(3y)+e^\theta)\}.
+ \label{eq:rankin}
+\end{align}
+Indeed \(s\ge3/4\), and the log of the product is
+\(O(\sum_{p\le y}p^{-s})\). Partial summation with
+\(\pi(t)\ll t/\log t\) bounds this by the stated quantity.
+For example the excess over the integral of \(1/(t\log t)\)
+is bounded by a constant times
+\(\int_0^\theta(e^v-1)\,dv/v=O(e^\theta)\).
+
+Write \(L=\sqrt{\log X\log\log X}\).
+In \(\sum_{b\in\B_X}\tau(b)^2\), the terms with
+\(P(b)\le\exp(L/4)\) cost at most \(X\exp(-2L+o(L))\)
+by \eqref{eq:rankin} with \(\theta=\tfrac12\log\log X\).
+Those with \(P(b)>\exp(2L)\) have \(b<X\exp(-2L)\)
+and satisfy the same bound by
+\(\sum_{b\le x}\tau(b)^2\le x(1+\log x)^3\).
+For the latter estimate, majorize \(\tau^2\) on prime powers by
+the ordered four-factor divisor function.
+In a dyadic interval \(Y<P(b)\le2Y\) in between, put
+\(\log Y=uL\) and apply \eqref{eq:rankin} with \(x=X/Y,\ y=2Y\)
+and the same \(\theta\). The bound is
+\[
+ X\exp\{-(u+1/(2u))L+o(L)\}.
+\]
+The error is uniform for \(1/4\le u\le2\). The \(O(L)\) intervals
+therefore give
+\begin{equation}\label{eq:weighted}
+ \sum_{b\in\B_X}\tau(b)^2
+ \le X\exp\{-(\sqrt2-o(1))L\}.
+\end{equation}
+With prefix sums stored, the number of tuples at each vertex is
+at most \(2\tau(b)^2\). For a surviving integer quotient above
+\(\sqrt X\), trial division costs at most \(O(\sqrt{X/b})\)
+tests and is required only for \(b<\sqrt X\).
+Summing by dyadic intervals, the extra work is
+\(O(X^{3/4}(1+\log X)^3)\) tests. Smaller prime queries use the
+sieve. This proves the single-target estimate. Since
+\(\sum_{n\le x}\tau(n)\ll x\log(2x)\), a set of density one has
+\(\tau(n)\le(\log n)^3\), proving the second assertion.
+
+For the worst case sort the \(T=\tau(n)-1\) targets at \(n\).
+Divisor enumeration by trial division here costs \(n^{1/2+o(1)}\).
+Take \(X=n-1\). The inequalities in (ii) and (iii) and \(bp\le X\)
+specify an interval of possible primes for each tuple.
+Binary search restricts the sorted targets to those in the affine
+image of this interval. For an interval contained in
+\([2,\sqrt X]\), one can alternatively iterate through the primes
+in the interval, testing each affine image in the target list.
+Take whichever list is shorter. Otherwise use the quotient test.
+
+To bound this work, introduce the splitting point
+\[
+ Y=e^{\sqrt{\log X}}\max\left(T,
+       \exp\left(\frac{(\log 2)\log X}{\log\log X}\right)\right).
+\]
+Wigert's upper bound gives
+\(\log Y=(\log2+o(1))\log X/\log\log X\).
+For completeness, the primes below \(\log n/(\log\log n)^2\)
+contribute \(o(\log n/\log\log n)\) to \(\log\tau(n)\)
+by the prime counting bound and \(v_p(n)\le\log_2 n\).
+For the others use \(a+1\le 2^a\) and sum their exponents.
+For \(b\le X/Y\) charge \(T\) per tuple, a total at most
+\(O(T(X/Y)(1+\log X)^3)\) plus the previous trial division cost
+multiplied by \(T\).
+For \(b>X/Y\) every prime in the interval is \(<Y<\sqrt X\).
+Charge instead for iterating these primes. Each product \(m=bp\)
+is \(Y\)-smooth and determines \(p=P(m)\) and \(b\).
+It is therefore charged at most \(2\tau(m)^2\) times.
+The fixed overhead per tuple is covered by \eqref{eq:weighted}.
+Apply \eqref{eq:rankin} with \(x=X,\ y=Y\) and
+\(\theta=\log(\log X/\log Y)\).
+The resulting saving in the logarithm is
+\[
+ \frac{\log X}{\log Y}\log\frac{\log X}{\log Y}-O(\log\log X)
+ =\left(\frac1{\log2}+o(1)\right)\log\log X\,\log\log\log X.
+\]
+Polynomial factors in \(\log X\) are absorbed by the error. This
+gives the last assertion.
+\end{proof}

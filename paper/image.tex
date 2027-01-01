@@ -1,0 +1,292 @@
+\sect{A uniform lower bound for distinct values}\label{sec:image}
+
+A local class is a finite union of sets specified by exact valuations
+at a fixed finite list of primes. We may also use a finite list of
+conditions of the form \(v_p(n)\ge a\). Each class is periodic.
+In applications a class can occupy a very small fraction of the integers.
+
+\begin{lem}\label{lem:image}
+Let \(\A\) be a local class of density \(\delta>0\), \(H\) a positive
+rational, and \(R\ge2H\). Suppose that for every \(n\in\A\),
+\(Hn\) is integral and \(\alpha(n)\ge R\).
+There is an absolute \(c_0>0\) such that, for all sufficiently large
+\(X\) depending on the data,
+\[
+ \#\{\sigma(n)-Hn:X/2<n\le X,\ n\in\A\}\ge c_0\delta X .
+\]
+\end{lem}
+
+The independence of \(c_0\) from \(\delta,H,R\) will allow us to add
+bounds over many different cuts and then divide by the size of the
+same class. We give details of the collision analysis, since a
+positive constant depending on the class would be insufficient.
+
+\subsection*{Two elementary sieve estimates}
+We record the estimates in the ranges needed below.
+For two linear forms of positive coprime slopes \(a,b\) and
+nonzero determinant \(c\), the number of parameters in an interval
+of length \(T\ge X^{0.17}\) for which both forms are primes
+larger than \(X^{0.55}\) is
+\begin{equation}\label{eq:sieve}
+ \ll \frac{T}{(\log X)^2}\frac{|abc|}{\varphi(|abc|)} .
+\end{equation}
+For fixed \(0<\beta_1<\beta_2\) and \(\xi>0\), if
+\(d\le X^{\beta_1-\xi}\) and \(u\) is a reduced residue modulo \(d\), then
+\begin{equation}\label{eq:BT}
+ \sum_{\substack{X^{\beta_1}<p\le X^{\beta_2}\\p\equiv u\bmod d}}
+ \frac1p \ll_{\beta_1,\beta_2,\xi} \frac1{\varphi(d)} .
+\end{equation}
+The latter is the usual partial summation consequence of
+Brun--Titchmarsh \cite{MV}, applied on dyadic intervals.
+All exponents used in \eqref{eq:BT} below are absolute.
+
+Here is a proof of \eqref{eq:sieve} to specify the uniformity in the
+coefficients. Take \(z=X^{0.02}\). For each prime \(v\le z\)
+let \(\Omega_v\) be the roots of the product of the forms modulo \(v\).
+The cardinality \(\nu_v\) is two for \(v\nmid abc\) and at least one
+in all cases. If \(\nu_v=v\), there are no pairs. Otherwise the functions
+\[
+ Y_v(t)=\frac{\nu_v-v\1_{\Omega_v}(t\bmod v)}{v-\nu_v}
+\]
+have mean zero and mean square \(g_v=\nu_v/(v-\nu_v)\) over a period.
+Extend \(Y_d,g_d\) multiplicatively to squarefree \(d\), including
+\(Y_1=g_1=1\). We have \(|Y_d|\le2\), since only \(v=3\) can give
+a factor larger than one. In sums restricted to squarefree \(d\le z\)
+put \(G=\sum_d g_d\). By the Chinese remainder theorem and complete
+periods,
+\[
+ \sum_{t\text{ in the interval}}\Big(\sum_dY_d(t)\Big)^2
+ =TG+O(z^4).
+\]
+Indeed each pair of indices costs at most \(O(z^2)\) in incomplete
+periods, and distinct indices give mean zero. The parameters being
+counted contribute \(G^2\) each. Independently choose primes
+\(v\le z^{1/10}\) with probabilities \(\nu_v/v\).
+The expected logarithm of their product is at most
+\(2\sum_{v\le z^{1/10}}(\log v)/v=\tfrac15\log z+O(1)\).
+Its probability of being at most \(z\) is thus at least \(1/2\).
+Writing the probabilities as normalized weights \(g_d\) gives
+\[
+ G\ge \tfrac12\prod_{v\le z^{1/10}}(1-\nu_v/v)^{-1}
+ \gg(\log X)^2 \frac{\varphi(|abc|)}{|abc|}.
+\]
+Here we used Mertens' theorem. Since \(G\ge1\), the incomplete
+periods are harmless and \eqref{eq:sieve} follows.
+
+\subsection*{Choosing the inputs}
+Write \(F(z)=\sigma(z)-Hz\). Consider
+\begin{equation}\label{eq:tuple}
+ \begin{gathered}
+ X^{0.005}<k\le X^{0.01},\qquad k\in\A,\qquad
+ X^{0.05}<r\le X^{0.06},\qquad X^{0.32}<q\le X^{0.34},\\
+ \ell=kr,\qquad m=\ell q,\qquad X/(2m)<p\le X/m,\qquad n=mp,
+ \end{gathered}
+\end{equation}
+where \(r,q,p\) are primes. Thus \(m\le X^{0.41}\).
+For large \(X\), each of \(k,\ell,m,n\) belongs to \(\A\),
+and the prime ranges give unique factorizations of the displayed type.
+The sum of \(1/k\) over the given class and interval is
+\((0.005\delta+o(1))\log X\), by periodicity.
+The two fixed prime intervals have reciprocal sums bounded above
+and below by absolute positive constants. The number of choices of \(p\)
+is comparable to \(X/(m\log X)\) uniformly, by the prime number theorem.
+Consequently the number of tuples is \(\asymp\delta X\), and
+\(\sum_m1/m\ll\delta\log X\), both with absolute comparison constants.
+
+Put \(y_0(t)=\log\log t/\log\log\log t\), \(y=y_0(X^{0.004})\)
+and let \(d\) be the part of \(k\) supported on primes at most \(y\).
+Call such primes small in this section. Discard \(o(X)\) tuples so that
+for \(z=k,\ell,m,n\)
+\begin{equation}\label{eq:local}
+ \begin{gathered}
+ P(\gcd(z,\sigma(z)))\le y,\qquad
+ v_v(\sigma(z))>v_v(Hz) \quad(v\le y,\ v\ \mathrm{prime}),\\
+ \sum_{\substack{v\mid \sigma(m),\ v\ \mathrm{prime}\\v>(\log\log X)^2}}
+ 1/v\le1 .
+ \end{gathered}
+\end{equation}
+
+Indeed Luca and Pomerance \cite[Lemma 2.1(2),(3)]{LP}
+give the gcd bound with \(y_0(z)\) and, for primes up to \(y_0(z)\),
+divisibility of \(\sigma(z)/\gcd(z,\sigma(z))\) by each such prime.
+The latter says exactly that \(v_p(\sigma(z))>v_p(z)\).
+Their Lemma 2.5 gives the reciprocal bound with
+\((\log\log m)^2\). For any fixed prime \(v\), the valuation of
+\(\sigma(z)\) tends to infinity in density by their Lemma 2.1(1),
+whereas the density with \(v_v(z)\ge a\) is \(v^{-a}\).
+This handles the finitely many primes of \(H\).
+To lower the gcd threshold to \(y\), exclude \(k\) divisible by
+a prime in \((y,y_0(X)]\), of reciprocal sum \(o(1)\).
+Any exceptional set of integers of density zero in one of these
+variables costs \(o(X)\) tuples. For \(n\) this follows by uniqueness.
+For the other variables, partial summation gives harmonic mass
+\(o(\log X)\), the remaining fixed prime ranges cost \(O(1)\) in
+harmonic mass, and the last prime costs \(O(X/\log X)\) times that mass.
+
+For all four variables the small-prime part of \(F(z)\) is now the
+same positive integer \(D=Hd\), since the other prime factors of
+\(z\) exceed \(y\) and all primes in \(H\) are small. In particular
+\(F(z)/D\) is coprime to \(z\). We also impose
+\begin{equation}\label{eq:prune}
+ \sum_{\substack{v>y,\ v\ \mathrm{prime}\\v\mid F(m)}}\frac1v\le1,\qquad
+ v^2\nmid F(m)\quad(y<v\le X^{0.115},\ v\ \mathrm{prime}).
+\end{equation}
+To see the cost, fix \(\ell\) and use \(F(m)=q F(\ell)+\sigma(\ell)\).
+A prime \(v>y\) cannot divide both coefficients by \eqref{eq:local}.
+Divisibility by \(v\) or \(v^2\) therefore places \(q\) in at most one
+residue class. A nonunit class contributes nothing for \(v<q\).
+For the reciprocal sum we may stop at \(v\le\log X\),
+as larger primes contribute \(O(1/\log\log X)\) by the size of \(F(m)\).
+By \eqref{eq:BT} the sum over \(q\), with weight \(1/q\), of the
+truncated reciprocal sum is \(O(\sum_{v>y}v^{-2})=o(1)\).
+For the square test the exceptional harmonic mass has the same bound,
+since \(v^2\le X^{0.23}\). This again discards \(o(X)\) tuples.
+
+\subsection*{Collisions}
+Consider two remaining tuples with equal \(F(n)\), denoting the
+variables of the second tuple by primes. Their \(d\)'s agree because
+their \(D\)'s agree. We have
+\begin{equation}\label{eq:collision}
+ p F(m)-p' F(m')=\sigma(m')-\sigma(m).
+\end{equation}
+If \(m=m'\), then \(p=p'\). Otherwise the right side is nonzero.
+Indeed, if it vanished, then \(p,p'>\max(F(m),F(m'))\) for large
+\(X\), since \(\sigma(u)\le u(1+\log u)\). Unique factorization
+would give \(p=p'\), then \(F(m)=F(m')\) and \(m=m'\).
+
+Write \(\gcd(F(m),F(m'))=Dh\), so \(h\) has no small prime factor.
+We may assume \(Dh\mid\sigma(m')-\sigma(m)\). Put
+\[
+ a=\frac{F(m)}{Dh},\qquad b=\frac{F(m')}{Dh},\qquad
+ c=\frac{\sigma(m')-\sigma(m)}{Dh}.
+\]
+The integer solutions of \(ap-bp'=c\) give two linear forms
+with slopes \(b,a\) and determinant of absolute value \(|c|\).
+As \(F(m')\ge Rm'/2\), their parameter lies in an interval of length
+at most \(2XDh/(Rmm')+1\). We can use that full length, which
+exceeds \(X^{0.17}\) for large \(X\). Thus \eqref{eq:sieve}
+bounds the number of pairs by
+\[
+ \ll\frac{XDh}{Rmm'(\log X)^2}\frac{|abc|}{\varphi(|abc|)} .
+\]
+The factors from \(a,b\) are bounded by \eqref{eq:prune}.
+Primes at most \((\log\log X)^2\) cost \(O(\log y)\) by Mertens,
+and primes above \(\log X\) have bounded cost by size. Among the
+remaining primes of \(c\), those dividing \(h\sigma(m')\) have bounded
+cost by \eqref{eq:local} and \eqref{eq:prune}. We obtain the bound
+\begin{equation}\label{eq:pair}
+ \ll \frac{XDh\log y}{Rmm'(\log X)^2}\,W,\quad
+ W=\!\!\!\prod_{\substack{(\log\log X)^2<v\le\log X\\
+ v\mid\sigma(m')-\sigma(m),\ v\nmid h\sigma(m')\\v\ \mathrm{prime}}}
+ (1-1/v)^{-1}.
+\end{equation}
+
+\subsection*{Small and intermediate common divisors}
+Suppose \(h\le X^{0.23}\), so \(h\) is squarefree by
+\eqref{eq:prune}. Fix \(m'\), a divisor \(h\mid F(m')/D\), and \(k\).
+Equation \eqref{eq:collision} and divisibility by \(h\) imply
+\[
+ qrk\equiv m'\pmod h,\qquad
+ (q+1)(r+1)\sigma(k)\equiv \sigma(m')\pmod h .
+\]
+Here \(m\), \(\sigma(m)\) and the numerator and denominator of \(H\)
+are units modulo \(h\), by \eqref{eq:local} and \(h\mid F(m)\).
+In particular \(k,\sigma(k)\) are units. The congruences fix
+\(qr\) and \(q+r\) modulo \(h\), leaving at most \(2^{\omega(h)}\)
+pairs of reduced residue classes by the quadratic equation at each
+prime. Here \(\omega(h)\) counts the distinct prime factors.
+Also \(h/\varphi(h)\ll1\) by \eqref{eq:prune}.
+
+For one such pair of classes, and fixed \(r\), we claim
+\begin{equation}\label{eq:W}
+ \sum_{q}\frac Wq\ll\frac1h ,
+\end{equation}
+where only admissible \(q\)'s are summed. Expand \(W\) as a sum of
+\(1/\varphi(u)\) over squarefree products \(u\) of primes in its
+definition. Terms with \(u>X^{0.01}\) have total weight \(o(1)\)
+uniformly. Indeed with \(\eta=1/\log\log X\) the tail is at most
+\[
+ X^{-0.01\eta}\prod_{v\le\log X,\ v\ \mathrm{prime}}
+ \left(1+\frac{v^\eta}{v-1}\right)
+ \le X^{-0.01\eta}(\log\log X)^{O(1)}.
+\]
+The sum of \(1/q\) in the given class modulo \(h\) is \(O(1/h)\)
+by \eqref{eq:BT}, which also handles this tail. For the remaining
+terms, \(\gcd(u,h\sigma(m'))=1\), and
+\((q+1)\sigma(kr)\equiv \sigma(m')\pmod u\) fixes \(q\) modulo
+\(u\) if a solution exists. Combining the two congruences gives
+a single class modulo \(hu\le X^{0.24}\), necessarily reduced for
+any contributing prime. By \eqref{eq:BT} the cost is
+\(O(1/(h\varphi(u)))\) before the weight. The sum of
+\(1/\varphi(u)^2\) over squarefree \(u\) converges by its Euler
+product. This proves \eqref{eq:W}.
+
+For \(r\) in its prescribed class we have
+\[
+ \sum_r\frac1r\ll
+ \begin{cases}
+  1/h & h\le X^{0.04},\\
+  X^{-0.04}\log X & X^{0.04}<h\le X^{0.23}.
+ \end{cases}
+\]
+The first line uses \eqref{eq:BT} and the second sums over all
+integers in the class, beginning beyond \(X^{0.05}\).
+Finally \(k\) has small-prime part \(d\), so
+\[
+ \sum_k\frac1k\le\frac1d
+ \prod_{\substack{y<v\le X^{0.01}\\v\ \mathrm{prime}}}
+ (1-1/v)^{-1}\ll\frac{\log X}{d\log y}.
+\]
+Putting these estimates into \eqref{eq:pair}, the cost for fixed
+\(m'\) is bounded by an absolute constant times
+\[
+ \frac{X}{m'\log X}\frac HR
+ \left(\sum_{\substack{h\mid F(m')/D\\h\ \mathrm{squarefree}}}
+       \frac{2^{\omega(h)}}h
+       +X^{-0.04}\log X\,\tau(F(m'))^2\right).
+\]
+The first sum is at most
+\(\exp(2\sum_{v\mid F(m')/D,\ v\ \mathrm{prime}}1/v)\le e^2\)
+by \eqref{eq:prune}. The second term tends to zero by the divisor
+bound. Summing over \(m'\) costs \(O((H/R)\delta X)\).
+
+\subsection*{Large common divisors}
+Suppose \(h>X^{0.23}\). As \(F(m)=qF(\ell)+\sigma(\ell)\),
+any common prime factor of \(h\) and \(F(\ell)\) would divide
+\(\sigma(\ell)\) and \(\ell\), contrary to \eqref{eq:local}.
+Thus
+\[
+ \frac{\ell\sigma(\ell)}{F(\ell)}
+ \equiv -m\equiv-m'\equiv
+ \frac{\ell'\sigma(\ell')}{F(\ell')}\pmod h .
+\]
+The cross-product difference has absolute value
+\(O(X^{0.21}(1+\log X)^2)<h\), so the fractions agree.
+Use the identity
+\[
+ \frac{\ell\sigma(\ell)}{F(\ell)}
+ =\ell+\frac{d(\ell/d)^2}{F(\ell)/D}.
+\]
+The fractional term is reduced, as its denominator is coprime to
+\(\ell\). The two reduced denominators must coincide. We get
+\(F(\ell)=F(\ell')\), then \(\ell=\ell'\) by strict increase of
+\(u+Hu^2/F(\ell)\) for \(u>0\).
+
+Hence \(q\ne q'\) and \(q\equiv q'\pmod h\). By symmetry take
+\(q>q'\). For each \(h\mid F(m')/D\), summing even over integers
+\(q=q'+ih\) with \(i\ge1\) costs \(\sum 1/q\ll(\log X)/h\).
+Now \(W\ll\log\log X\), and \(d/\ell\le1/r<X^{-0.05}\).
+Thus \eqref{eq:pair} gives for fixed \(m'\) at most
+\[
+ \ll\frac{X}{m'\log X}\frac HR\,
+ X^{-0.05}(\log y)(\log\log X)\tau(F(m')) .
+\]
+This is negligible on summation over \(m'\).
+
+We have at least \(c_1\delta X\) remaining tuples, at most
+\(c_2\delta X\) diagonal pairs, and at most
+\(c_3(H/R)\delta X\) off-diagonal pairs, for absolute positive
+constants \(c_i\) and sufficiently large \(X\) depending on the
+fixed data. Applying Cauchy--Schwarz to the multiplicities of the
+values \(F(n)\) proves Lemma~\ref{lem:image} with
+\(c_0=c_1^2/(c_2+c_3/2)\). \hfill\(\square\)

@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem}
+\usepackage[margin=26mm,headheight=14pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{18344B}
+\definecolor{link}{HTML}{00605A}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=link,urlcolor=link,
+pdftitle={First occurrences of partial divisor sums},
+pdfauthor={Juan Camilo Osorio-Oviedo}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}First occurrences of partial divisor sums}
+\fancyhead[R]{\small\color{ink}J.\,C. Osorio-Oviedo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\J}{\mathcal J}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\Tset}{\mathcal T}
+\newcommand{\dl}{\underline d}
+\newcommand{\du}{\overline d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\ev}{\mathbb E}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\plus}{\mathord{+}}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{link}\textsc{Number theory \quad / \quad Research manuscript \quad / \quad 1 January 2027}}\par
+\vspace{11pt}
+{\LARGE\bfseries\color{ink}First occurrences of partial divisor sums\par}
+\vspace{9pt}
+{\large Juan Camilo Osorio-Oviedo}\par
+\vspace{3pt}
+{\small AI-assisted research. Section~\ref{sec:scope} gives the verification scope.}
+\end{center}
+\begin{abstract}
+List the divisors of \(n\) greater than one in increasing order.
+How many of their running sums have never occurred at a smaller integer?
+We give a pointwise formula by recovering the largest prime factor of
+a possible first witness from two shorter divisor lists.
+For each \(K\), the integers introducing at least \(K\) sums have
+positive lower density, at least \(\exp(-O(K^2\log^2 K))\) for large
+\(K\). Every fixed positive moment of the count has order one on average.
+The proof uses a collision estimate for rational shifts of the divisor
+sum and a choice of prime powers which forces an earlier representation
+to omit exactly the same number of largest divisors.
+We also determine, up to absolute factors, the lower and upper densities
+of targets with a very small first witness. The scale is
+\(A(T+1)/T\) for a witness at most \(1/T\) times the target,
+where \(A(u)\) is the density of integers of abundancy at least \(u\).
+\end{abstract}
+
+\sect{The questions and results}
+For a positive integer \(n\), let \(1=d_0<d_1<\cdots<d_s=n\)
+list its positive divisors (with \(s=0\) if \(n=1\)). Write
+\[
+ D_n=\{d_1+\cdots+d_i:1\le i\le s\},\qquad
+ a(n)=\left|D_n\setminus\bigcup_{m<n}D_m\right|.
+\]
+For a positive integer \(N\), let \(f(N)\) be the least \(m\)
+with \(N\in D_m\), and put \(f(N)=\infty\) if there is none.
+Erd\H{o}s and Graham \cite[p.~93]{EG} ask how many new sums one gets
+at \(n\), when a target first appears, and whether \(f(N)=o(N)\)
+everywhere or at least on a set of density one. These are the questions
+catalogued under Erd\H{o}s problem 468. The two little-oh questions
+already have negative answers. The convention in problem 1054 includes
+the divisor one, so its input corresponding to \(N\) is \(N+1\).
+
+Our first result is the exact formula in Theorem~\ref{thm:inverse}.
+It determines \(a(n)\) for each \(n\) using the divisors of \(n\)
+and a sparse family of cofactors. It also recovers \(f(N)\) directly.
+In particular it avoids forming a table of all preceding sums.
+Theorem~\ref{thm:cost} gives a sublinear worst-case bound for one
+index, with a saving larger than every fixed power of the logarithm.
+For instance \(D_{12}=\{2,5,9,15,27\}\), of which precisely \(9,15,27\)
+are new.
+
+The distribution of the answer is the main analytic issue.
+Write \(\dl,\du\) for lower and upper natural density.
+All logarithms are natural.
+\begin{thm}\label{thm:depth}
+There is an absolute \(C>0\) such that for all sufficiently large integers \(K\)
+\[
+ \dl\{n:a(n)\ge K\} \ \ge\ \exp(-C K^2\log^2 K).
+\]
+For \(K\to\infty\), uniformly for \(X\ge1\),
+\[
+ \frac1X\#\{n\le X:a(n)\ge K\}
+ \le \exp\left[-\left(\frac1{\log 2}-o(1)\right)\log K\log\log K\right].
+\]
+In particular, for every fixed real \(s>0\),
+\(\sum_{n\le X}a(n)^s\asymp_s X\) as \(X\to\infty\).
+\end{thm}
+In the first estimate \(K\) is fixed before taking the lower density.
+No threshold uniform in \(K\) for the onset of this estimate is claimed.
+There is a distinct extremal question about
+\(\max_{n\le X} a(n)\). Its sharp asymptotic order remains open.
+
+For an integer \(e\ge1\) and \(e\mid n\), write
+\[
+ F_e(n)=\sum_{\substack{d\mid n\\d\le n/e}}d,\qquad
+ \Sset_e(T)=\{M:\exists n,\ e\mid n,\ F_e(n)=M,\ n\le M/T\}.
+\]
+Here \(e\) is the complementary divisor of the last term, and \(F_e\)
+includes the unit. Put \(\Sset(T)=\bigcup_{e\ge1}\Sset_e(T)\),
+\(H_j=\sum_{i=1}^j1/i\), \(H_0=0\),
+\(\alpha(n)=\sigma(n)/n\) and \(A(u)=d\{n:\alpha(n)\ge u\}\),
+where \(d\) denotes natural density.
+
+\begin{thm}\label{thm:small}
+There is an absolute \(c>0\) such that for every fixed \(e\ge2\),
+as \(T\to\infty\),
+\[
+ c\frac{A(T+H_{e-1})}{T}
+ \le \dl \Sset_e(T)
+ \le \du \Sset_e(T)
+ \le (1+o_e(1))\frac{A(T+H_{e-1})}{T}.
+\]
+Both \(\Sset(T)\) and \(\{N:f(N)\le N/T\}\) satisfy these bounds
+with \(H_{e-1}\) replaced by \(1\). In fact
+\(\du(\Sset(T)\setminus\Sset_2(T))=o(A(T+1)/T)\).
+The range of \(F_e\) has positive lower density exactly for \(e\ge2\).
+\end{thm}
+
+\noindent
+The shift inside \(A\) matters. By Weingartner's theorem \cite{W},
+\(\log(1/A(u))\sim\exp(e^{-\gamma}u)\), where \(\gamma\) is Euler's constant.
+The use of the actual \(A\) in Theorem~\ref{thm:small} retains information
+which this log-asymptotic alone would lose.
+
+\subsection*{Background}
+Chae, Fraiture, Hou, Kova\v{c}, Kudeba, Shakov and Vidal \cite{CF}
+prove the negative answers, much stronger large-ratio results, and the
+representability of every target in the unit convention except \(2,5\).
+Their Theorems 1.1 and 1.2 bound the small-ratio tail from above
+and show its lower density is positive at each fixed threshold.
+Their Section 8 asks for quantitative dependence and for the fixed
+cofactors with positive lower density.
+Theorem~\ref{thm:small} addresses those two questions.
+The existence of the individual natural densities is a separate issue.
+For the earlier work of Tao and the subsequent formal solutions see
+\cite{CF,Xu}.
+
+An exact rule based on partitions into distinct parts is already
+available. Plasma \cite{P} recorded the least-common-multiple
+reduction. The JSP-000380 manuscript \cite{JSP} proves the
+partition formula for all inputs, including in Lean, derives linear
+order of the summatory function and transfers the negative answers.
+The new pointwise method recovers one unknown prime by division
+and gives the running times above.
+For the count of new sums, vinnor \cite{V} reports linear order of the
+summatory function, a positive lower density of zeros and quantitative
+unboundedness, as well as a doubly exponential upper bound
+for small witnesses. Zhang \cite{Z} and Lopez \cite{L} obtain much larger values
+in every sufficiently large dyadic interval. Lopez's lower bound for
+the count is of order
+\(\sqrt{\log X}/(\log\log X)^{e^\gamma-1/2}\) on at least
+\(X\exp(-O(\sqrt{\log X\log\log X}))\) indices in \([X/2,X]\).
+Our positive-density result concerns every fixed depth, including
+arbitrarily large depths. None of these earlier bounds on \(a(n)\)
+is needed in our proofs.
+
+The argument in Section~\ref{sec:image} builds on the method of Luca
+and Pomerance \cite{LP} for the range of \(\sigma(n)-n\) and its
+abundant-input version in \cite[Section 4]{CF}. We need a constant
+independent of both a rational shift and a prescribed set of
+local conditions. Section~\ref{sec:rigid} then separates different
+cuts of the divisor list by comparing prime valuations at competing
+sources. This step passes from many distinct values to many first
+occurrences in the same small set of sources.
+
+\input{inversion}
+\input{image}
+\input{rigidity}
+\input{tails}
+\input{scope}
+\end{document}
